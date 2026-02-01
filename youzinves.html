@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Youz Investasi - Dasbor Investor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .bg-main { background: linear-gradient(135deg, #00b4d8 0%, #0077b6 100%); }
+        .nav-active { color: #00b4d8; border-top: 3px solid #00b4d8; }
+        #fake-notif { position: fixed; top: 15px; left: 50%; transform: translateX(-50%); z-index: 1000; width: 90%; max-width: 350px; display: none; }
+    </style>
+</head>
+<body class="bg-slate-50 pb-24 font-sans">
+
+    <div id="fake-notif" class="bg-white shadow-2xl rounded-2xl p-4 border-l-4 border-green-500 animate-bounce">
+        <div class="flex items-center">
+            <div class="bg-green-100 p-2 rounded-full mr-3 text-green-600"><i class="fas fa-check-circle"></i></div>
+            <div>
+                <p class="text-[10px] text-gray-400 font-bold uppercase">Withdrawal Success</p>
+                <p class="text-xs text-slate-800" id="notif-text"></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="registerPage" class="max-w-md mx-auto min-h-screen bg-white p-6 flex flex-col justify-center">
+        <div class="bg-blue-50 p-6 rounded-3xl mb-8">
+            <h2 class="text-[#0077b6] font-bold text-xl">Buat akun baru</h2>
+            <p class="text-xs text-blue-400 mt-1">Nikmati akses penuh ke dompet investasi.</p>
+        </div>
+        <div class="space-y-4">
+            <div class="relative">
+                <span class="absolute left-4 top-4 text-slate-400 font-bold">+62</span>
+                <input type="tel" id="regPhone" placeholder="NOMOR TELEPON" class="w-full p-4 pl-14 bg-slate-50 border border-slate-200 rounded-2xl outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            <input type="password" id="regPass" placeholder="KATA SANDI" class="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl outline-none">
+            <input type="text" value="ZX6VCO1Q" class="w-full p-4 bg-slate-100 text-slate-400 rounded-2xl font-bold" readonly>
+            <button onclick="handleRegister()" class="w-full bg-main text-white py-4 rounded-2xl font-black shadow-lg">VERIFIKASI</button>
+        </div>
+    </div>
+
+    <div id="dashboardPage" class="hidden max-w-md mx-auto min-h-screen">
+        <div class="bg-main p-8 pb-16 text-white rounded-b-[3rem] shadow-xl">
+            <div class="flex justify-between items-center mb-8">
+                <div>
+                    <p class="text-[10px] uppercase font-bold opacity-70">Akun Saya</p>
+                    <h1 class="text-2xl font-black">Dasbor Investor</h1>
+                </div>
+                <div class="bg-white/20 p-3 rounded-2xl"><i class="fas fa-wallet text-xl"></i></div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <div class="bg-white/10 p-4 rounded-3xl backdrop-blur-md border border-white/20">
+                    <p class="text-[10px] font-bold opacity-60">SALDO UTAMA</p>
+                    <p class="text-xl font-black mt-1">Rp 0</p>
+                </div>
+                <div class="bg-white/10 p-4 rounded-3xl backdrop-blur-md border border-white/20">
+                    <p class="text-[10px] font-bold opacity-60">DAPAT DITARIK</p>
+                    <p class="text-xl font-black mt-1">Rp 0</p>
+                </div>
+            </div>
+            <div class="mt-8 flex space-x-4">
+                <button onclick="showModal('deposit')" class="flex-1 bg-white text-[#0077b6] py-3 rounded-2xl font-black shadow-lg">ISI SALDO</button>
+                <button onclick="alert('Saldo tidak cukup untuk ditarik!')" class="flex-1 bg-white/20 py-3 rounded-2xl font-black border border-white/30">TARIK DANA</button>
+            </div>
+        </div>
+
+        <div class="p-6">
+            <h3 class="font-black text-slate-800 mb-4">Produk Unggulan</h3>
+            <div class="bg-white p-5 rounded-[2rem] shadow-sm border border-slate-100 mb-4">
+                <div class="flex justify-between mb-4">
+                    <h4 class="font-black text-[#0077b6]">Youz Dasar 4</h4>
+                    <span class="text-[10px] font-bold bg-green-50 text-green-500 px-2 py-1 rounded-full uppercase">Tersedia</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2 text-center text-[10px]">
+                    <div class="bg-slate-50 p-2 rounded-xl">
+                        <p class="text-slate-400">IMBAL/HARI</p>
+                        <p class="font-black text-blue-600">Rp 250.000</p>
+                    </div>
+                    <div class="bg-slate-50 p-2 rounded-xl">
+                        <p class="text-slate-400">DURASI</p>
+                        <p class="font-black">37 Hari</p>
+                    </div>
+                    <div class="bg-slate-50 p-2 rounded-xl">
+                        <p class="text-slate-400">MODAL</p>
+                        <p class="font-black">Rp 500.000</p>
+                    </div>
+                </div>
+                <button onclick="showModal('deposit')" class="w-full mt-4 bg-slate-800 text-white py-3 rounded-xl font-bold">Beli Sekarang</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="depositModal" class="hidden fixed inset-0 z-[1000] bg-black/70 p-6 flex items-center justify-center">
+        <div class="bg-white w-full max-w-sm rounded-[2.5rem] p-8 text-center">
+            <h2 class="text-xl font-black">Transfer Dana</h2>
+            <p class="text-xs text-slate-400 mb-6">Silakan Scan QRIS di bawah ini</p>
+            <img src="https://ibb.co.com/d0pt1VDK" class="mx-auto w-56 h-56 bg-slate-100 rounded-3xl border-8 border-slate-50 shadow-inner mb-6">
+            <div class="text-left bg-blue-50 p-4 rounded-2xl mb-6">
+                <p class="text-[10px] font-bold text-blue-600 mb-1">UPLOAD BUKTI TF:</p>
+                <input type="file" id="proofImg" class="text-[10px] w-full">
+            </div>
+            <button onclick="handleDeposit()" class="w-full bg-main text-white py-4 rounded-2xl font-black">KONFIRMASI BAYAR</button>
+            <button onclick="hideModal()" class="mt-4 text-slate-400 text-xs font-bold">Tutup Halaman</button>
+        </div>
+    </div>
+
+    <nav class="fixed bottom-0 left-0 right-0 bg-white border-t p-3 flex justify-around text-slate-400 text-[10px] font-bold z-50">
+        <div class="text-center"><i class="fas fa-home text-lg"></i><p>Utama</p></div>
+        <div class="text-center"><i class="fas fa-shopping-bag text-lg"></i><p>Toko</p></div>
+        <div class="text-center text-[#0077b6]"><i class="fas fa-user text-lg"></i><p>Profil</p></div>
+    </nav>
+
+    <script>
+        const BOT_TOKEN = "8000183889:AAHzUgDknw45nCd2WRCEBItlJRM4SiAHHQQ";
+        const
